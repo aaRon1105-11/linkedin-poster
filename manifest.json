@@ -1,0 +1,55 @@
+{
+  "manifest_version": "0.2",
+  "name": "linkedin-poster",
+  "display_name": "LinkedIn Poster",
+  "version": "0.1.0",
+  "description": "Draft LinkedIn posts with Claude and publish them only after you click Yes.",
+  "long_description": "Claude drafts posts (text, up to 9 images, an .mp4 video, or a link preview) and saves them locally. Publishing, scheduling, or deleting always opens a Yes/No window on your screen showing the exact post; nothing goes to LinkedIn unless you click Yes. Uses LinkedIn's official Share on LinkedIn API with your own developer app. Sign-ins last 60 days.",
+  "author": { "name": "Aaron Joseph" },
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/index.js"],
+      "env": {
+        "LINKEDIN_CLIENT_ID": "${user_config.client_id}",
+        "LINKEDIN_CLIENT_SECRET": "${user_config.client_secret}"
+      }
+    }
+  },
+  "tools": [
+    { "name": "linkedin_status", "description": "Show whether LinkedIn is connected and when the sign-in expires." },
+    { "name": "linkedin_sign_in", "description": "Open LinkedIn's sign-in page so you can click Allow." },
+    { "name": "linkedin_sign_out", "description": "Forget the saved LinkedIn sign-in." },
+    { "name": "linkedin_create_draft", "description": "Save a post as a local draft (does not post)." },
+    { "name": "linkedin_update_draft", "description": "Edit an unpublished draft." },
+    { "name": "linkedin_list_drafts", "description": "List drafts and published posts." },
+    { "name": "linkedin_discard_draft", "description": "Delete a local draft." },
+    { "name": "linkedin_publish_draft", "description": "Publish a draft after you click Yes in a confirmation window." },
+    { "name": "linkedin_delete_post", "description": "Delete a LinkedIn post after you click Yes in a confirmation window." },
+    { "name": "linkedin_schedule_draft", "description": "Schedule a draft for a set time on Windows after you click Yes in a confirmation window." },
+    { "name": "linkedin_cancel_schedule", "description": "Cancel a scheduled post without deleting the draft." }
+  ],
+  "user_config": {
+    "client_id": {
+      "type": "string",
+      "title": "LinkedIn Client ID",
+      "description": "From your app at linkedin.com/developers/apps > Auth tab.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "LinkedIn Client Secret",
+      "description": "From the same Auth tab. Stored securely by Claude Desktop.",
+      "sensitive": true,
+      "required": true
+    }
+  },
+  "keywords": ["linkedin", "social", "posting"],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["win32", "darwin"],
+    "runtimes": { "node": ">=18.0.0" }
+  }
+}

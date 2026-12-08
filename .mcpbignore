@@ -1,0 +1,9 @@
+handoff.md
+README.md
+post-assets/
+test/
+*.mcpb
+.env
+.env.*
+.gitignore
+.git/

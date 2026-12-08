@@ -1,0 +1,33 @@
+# Dependencies & build artifacts
+node_modules/
+*.mcpb
+npm-debug.log*
+
+# Local secrets, state, and logs
+.env
+.env.*
+!.env.example
+*.dpapi
+token.json
+drafts.json
+scheduled.log
+
+# Local personal assets & working notes
+post-assets/
+handoff.md
+
+# Local config and personal one-off scripts
+local.config.json
+skill/local.md
+test/discard-draft.mjs
+test/make-*.mjs
+test/update-*.mjs
+test/publish-draft.mjs
+test/schedule-draft.mjs
+test/signin.mjs
+test/status.mjs
+test/swap-video.mjs
+
+# OS files
+.DS_Store
+Thumbs.db
